@@ -1,0 +1,9 @@
+{
+  "template": "mcp-server",
+  "name_snake": "openbase_coder_mcp",
+  "name_pretty": "Openbase Coder Mcp",
+  "variables": {
+    "description": "A test MCP server",
+    "python_version": 3.12
+  }
+}
