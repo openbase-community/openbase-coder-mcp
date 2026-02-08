@@ -2,10 +2,10 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "MCP Dev: openbase_coder_mcp.py",
+            "name": "MCP Server: openbase-coder-mcp",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/run_mcp_dev.py",
+            "module": "openbase_coder_mcp",
             "console": "integratedTerminal",
             "justMyCode": false,
             "envFile": "${workspaceFolder}/.env",

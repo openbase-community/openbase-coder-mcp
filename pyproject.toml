@@ -1,14 +1,22 @@
 [project]
 name = "openbase-coder-mcp"
 version = "0.1.0"
-description = "A test MCP server"
+description = "MCP server for Claude Code session management"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28.1",
+    "langgraph-sdk",
     "mcp[cli]>=1.25.0",
     "pydantic>=2.12.5",
 ]
 
 [project.scripts]
 openbase-coder-mcp = "openbase_coder_mcp:main"
+
+[build-system]
+requires = ["setuptools>=73.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
