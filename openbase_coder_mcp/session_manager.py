@@ -282,8 +282,9 @@ class ClaudeCodeSessionManager:
             client = get_client(url=self.langgraph_url)
             status = "completed" if run_info.return_code == 0 else "error"
             message = (
-                f"[Run {run_info.run_id} {status}] "
-                "Output available. Use get_session_state to retrieve results."
+                f"[Run {run_info.run_id} {status}]\n"
+                f"Return code: {run_info.return_code}\n"
+                f"Output:\n{run_info.accumulated_output[:2000]}"
             )
 
             await client.threads.runs.create(
@@ -391,9 +392,14 @@ class ClaudeCodeSessionManager:
                 if session_id in self._processes:
                     del self._processes[session_id]
 
-            # Notification disabled - user will manually ask for results
-            # if run_info_for_notification:
-            #     await self._notify_run_completed(session_id, run_info_for_notification)
+            # Notify LangGraph thread if configured
+            if run_info_for_notification:
+                try:
+                    await self._notify_run_completed(
+                        session_id, run_info_for_notification
+                    )
+                except Exception:
+                    logger.exception("Failed to notify run completion")
 
         except asyncio.CancelledError:
             # Task was cancelled, clean up
